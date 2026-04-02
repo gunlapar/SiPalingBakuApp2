@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Si Paling Baku! 📚</title>
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:       #0d1b2a;
+    --navy-card:  #162032;
+    --navy-mid:   #1e3050;
+    --navy-light: #2d4a70;
+    --yellow:     #fbbf24;
+    --yellow-d:   #f59e0b;
+    --green:      #22c55e;
+    --green-d:    #16a34a;
+    --red:        #f43f5e;
+    --red-d:      #be123c;
+    --white:      #f0f6ff;
+    --gray:       #7c9bb5;
+    --timer-color: var(--yellow);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--navy);
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(251,191,36,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(34,197,94,0.05) 0%, transparent 60%);
+    color: var(--white);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ─── STARS BACKGROUND ─── */
+  .stars {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    background: var(--yellow);
+    border-radius: 50%;
+    animation: twinkle var(--d, 3s) var(--delay, 0s) ease-in-out infinite alternate;
+    opacity: 0.15;
+  }
+
+  @keyframes twinkle { to { opacity: 0.5; transform: scale(1.4); } }
+
+  /* ─── SCREEN SYSTEM ─── */
+  .screen {
+    display: none;
+    width: 100%;
+    max-width: 430px;
+    padding: 20px 24px 32px;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .screen.active { display: flex; animation: fadeUp 0.35s ease; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── TYPOGRAPHY ─── */
+  .game-title {
+    font-family: 'Righteous', sans-serif;
+    font-size: clamp(2.2rem, 10vw, 3.2rem);
+    color: var(--yellow);
+    text-shadow: 0 0 30px rgba(251,191,36,0.5), 4px 4px 0 rgba(0,0,0,0.4);
+    letter-spacing: -1px;
+    text-align: center;
+    line-height: 1.1;
+  }
+  .game-subtitle {
+    font-size: 0.95rem;
+    color: var(--gray);
+    margin-top: 6px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  /* ─── MASCOT ─── */
+  .mascot {
+    font-size: 5rem;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4));
+    user-select: none;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-10px); }
+  }
+
+  /* ─── BUTTONS ─── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 1.05rem;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    padding: 14px 28px;
+    transition: transform 0.12s, box-shadow 0.12s, filter 0.12s;
+    letter-spacing: 0.5px;
+    width: 100%;
+    margin-top: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.12);
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .btn:hover::after { opacity: 1; }
+  .btn:active { transform: scale(0.96) translateY(2px); }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--yellow), var(--yellow-d));
+    color: var(--navy);
+    box-shadow: 0 6px 0 var(--yellow-d), 0 10px 20px rgba(251,191,36,0.3);
+  }
+  .btn-primary:active { box-shadow: 0 2px 0 var(--yellow-d), 0 4px 10px rgba(251,191,36,0.2); }
+
+  .btn-green {
+    background: linear-gradient(135deg, var(--green), var(--green-d));
+    color: #fff;
+    box-shadow: 0 6px 0 var(--green-d), 0 10px 20px rgba(34,197,94,0.25);
+    font-size: 1.3rem;
+    padding: 18px 20px;
+    border-radius: 20px;
+  }
+  .btn-green:active { box-shadow: 0 2px 0 var(--green-d), 0 4px 10px rgba(34,197,94,0.15); }
+
+  .btn-red {
+    background: linear-gradient(135deg, var(--red), var(--red-d));
+    color: #fff;
+    box-shadow: 0 6px 0 var(--red-d), 0 10px 20px rgba(244,63,94,0.25);
+    font-size: 1.3rem;
+    padding: 18px 20px;
+    border-radius: 20px;
+  }
+  .btn-red:active { box-shadow: 0 2px 0 var(--red-d), 0 4px 10px rgba(244,63,94,0.15); }
+
+  .btn-ghost {
+    background: transparent;
+    border: 2px solid var(--navy-light);
+    color: var(--gray);
+    box-shadow: none;
+  }
+  .btn-ghost:hover { border-color: var(--gray); color: var(--white); }
+
+  .btn-level {
+    background: var(--navy-card);
+    border: 2px solid transparent;
+    color: var(--white);
+    text-align: left;
+    padding: 16px 20px;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: border-color 0.2s, transform 0.15s, background 0.2s;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .btn-level:hover { border-color: var(--yellow); background: var(--navy-mid); transform: translateY(-2px); }
+  .btn-level span:first-child { font-size: 1.1rem; }
+  .btn-level .level-desc { font-size: 0.78rem; color: var(--gray); font-weight: 600; }
+  .btn-level .level-emoji { font-size: 1.6rem; margin-bottom: 4px; }
+
+  /* ─── CARD (word display) ─── */
+  .word-card {
+    background: var(--navy-card);
+    border-radius: 28px;
+    width: 100%;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--navy-light);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+    margin: 16px 0;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--yellow), transparent);
+    opacity: 0.5;
+  }
+  .word-card .word-text {
+    font-size: clamp(2rem, 10vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -1px;
+    text-align: center;
+    line-height: 1.1;
+    color: var(--white);
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .word-card .word-hint {
+    font-size: 0.78rem;
+    color: var(--gray);
+    margin-top: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .word-card.flip { animation: cardFlip 0.4s ease; }
+  .word-card.shake { animation: shake 0.45s ease; }
+  .word-card.correct-flash { animation: correctFlash 0.5s ease; }
+
+  @keyframes cardFlip {
+    0%   { transform: rotateY(0); opacity: 1; }
+    50%  { transform: rotateY(90deg) scale(0.9); opacity: 0.3; }
+    100% { transform: rotateY(0); opacity: 1; }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%       { transform: translateX(-10px) rotate(-1deg); }
+    40%       { transform: translateX(10px) rotate(1deg); }
+    60%       { transform: translateX(-8px); }
+    80%       { transform: translateX(6px); }
+  }
+  @keyframes correctFlash {
+    0%, 100% { border-color: var(--navy-light); }
+    50%       { border-color: var(--green); box-shadow: 0 0 30px rgba(34,197,94,0.4); }
+  }
+
+  /* ─── TIMER BAR ─── */
+  .timer-track {
+    width: 100%;
+    height: 10px;
+    background: var(--navy-mid);
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 4px 0 8px;
+  }
+  .timer-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--red), var(--yellow), var(--green));
+    background-size: 300% 100%;
+    background-position: right;
+    border-radius: 99px;
+    transition: width 0.1s linear, background-position 0.5s;
+  }
+
+  /* ─── HUD (score, lives, combo) ─── */
+  .hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 4px;
+  }
+  .lives {
+    display: flex;
+    gap: 4px;
+    font-size: 1.4rem;
+  }
+  .life { transition: transform 0.2s; }
+  .life.lost { filter: grayscale(1) brightness(0.4); transform: scale(0.8); }
+
+  .score-box {
+    text-align: center;
+    flex: 1;
+  }
+  .score-num {
+    font-family: 'Righteous', sans-serif;
+    font-size: 1.8rem;
+    color: var(--yellow);
+    line-height: 1;
+  }
+  .score-label { font-size: 0.65rem; color: var(--gray); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+
+  .combo-box {
+    text-align: right;
+    min-width: 70px;
+  }
+  .combo-num {
+    font-family: 'Righteous', sans-serif;
+    font-size: 1.4rem;
+    color: var(--green);
+    line-height: 1;
+    transition: transform 0.15s;
+  }
+  .combo-num.bump { animation: comboBump 0.3s ease; }
+  .combo-label { font-size: 0.65rem; color: var(--gray); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+
+  @keyframes comboBump {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.4); color: var(--yellow); }
+  }
+
+  /* ─── MULTIPLIER BADGE ─── */
+  .multiplier-badge {
+    background: linear-gradient(135deg, var(--yellow), var(--yellow-d));
+    color: var(--navy);
+    font-family: 'Righteous', sans-serif;
+    font-size: 0.8rem;
+    padding: 2px 8px;
+    border-radius: 99px;
+    display: inline-block;
+    margin-top: 2px;
+    animation: badgePop 0.3s ease;
+  }
+  @keyframes badgePop {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.2); }
+  }
+
+  /* ─── ACTION BUTTONS ─── */
+  .action-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  /* ─── CORRECTION CARD ─── */
+  .correction-card {
+    background: var(--navy-card);
+    border-radius: 28px;
+    width: 100%;
+    padding: 28px 24px;
+    border: 2px solid var(--red);
+    box-shadow: 0 0 40px rgba(244,63,94,0.2);
+    text-align: center;
+    animation: fadeUp 0.3s ease;
+  }
+  .correction-card .oops {
+    font-size: 3rem;
+    margin-bottom: 8px;
+  }
+  .correction-card h2 {
+    font-family: 'Righteous', sans-serif;
+    font-size: 1.4rem;
+    color: var(--red);
+    margin-bottom: 20px;
+  }
+  .correction-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 12px 0;
+    flex-wrap: wrap;
+  }
+  .word-wrong {
+    background: rgba(244,63,94,0.12);
+    border: 1.5px solid var(--red);
+    border-radius: 12px;
+    padding: 8px 16px;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--red);
+    text-decoration: line-through;
+    opacity: 0.8;
+  }
+  .word-right {
+    background: rgba(34,197,94,0.12);
+    border: 1.5px solid var(--green);
+    border-radius: 12px;
+    padding: 8px 16px;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--green);
+  }
+  .correction-arrow { font-size: 1.4rem; color: var(--gray); }
+  .correction-def {
+    font-size: 0.88rem;
+    color: var(--gray);
+    line-height: 1.6;
+    margin: 16px 0;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 12px;
+    font-style: italic;
+  }
+  .timeout-correction {
+    background: rgba(251,191,36,0.1);
+    border: 2px solid var(--yellow);
+    border-radius: 28px;
+    padding: 28px 24px;
+    text-align: center;
+    width: 100%;
+    animation: fadeUp 0.3s ease;
+  }
+  .timeout-correction h2 {
+    font-family: 'Righteous', sans-serif;
+    font-size: 1.4rem;
+    color: var(--yellow);
+    margin-bottom: 12px;
+  }
+
+  /* ─── GAME OVER ─── */
+  .gameover-card {
+    background: var(--navy-card);
+    border-radius: 28px;
+    width: 100%;
+    padding: 28px 24px;
+    border: 2px solid var(--navy-light);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    text-align: center;
+  }
+  .gameover-card h1 {
+    font-family: 'Righteous', sans-serif;
+    font-size: 1.8rem;
+    color: var(--yellow);
+    margin-bottom: 4px;
+  }
+  .final-score {
+    font-family: 'Righteous', sans-serif;
+    font-size: 4rem;
+    color: var(--white);
+    line-height: 1;
+    margin: 12px 0;
+    text-shadow: 0 0 30px rgba(251,191,36,0.4);
+  }
+  .stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 16px 0;
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.04);
+    border-radius: 16px;
+    padding: 12px;
+    border: 1px solid var(--navy-light);
+  }
+  .stat-val {
+    font-family: 'Righteous', sans-serif;
+    font-size: 1.8rem;
+    color: var(--yellow);
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--gray);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+  .highscore-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, rgba(251,191,36,0.2), rgba(251,191,36,0.08));
+    border: 1.5px solid var(--yellow);
+    border-radius: 12px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--yellow);
+    margin: 4px 0 12px;
+  }
+  .new-record {
+    animation: pulse 0.8s ease infinite alternate;
+  }
+  @keyframes pulse {
+    from { box-shadow: 0 0 0 rgba(251,191,36,0.4); }
+    to   { box-shadow: 0 0 20px rgba(251,191,36,0.6); }
+  }
+
+  /* ─── PROGRESS INDICATOR ─── */
+  .progress-text {
+    font-size: 0.75rem;
+    color: var(--gray);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    align-self: flex-end;
+    margin-bottom: 2px;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--navy-light), transparent);
+    margin: 16px 0;
+  }
+
+  /* ─── INFO BOX ─── */
+  .info-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--navy-light);
+    border-radius: 16px;
+    padding: 14px 16px;
+    width: 100%;
+    margin: 12px 0;
+  }
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: var(--gray);
+    padding: 4px 0;
+    font-weight: 600;
+  }
+  .info-item span:first-child { font-size: 1.1rem; flex-shrink: 0; }
+
+  /* ─── FLASH FEEDBACK ─── */
+  .flash-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .flash-overlay.correct { background: rgba(34,197,94,0.12); }
+  .flash-overlay.wrong   { background: rgba(244,63,94,0.12); }
+  .flash-overlay.show    { opacity: 1; }
+
+  /* ─── FLOATING SCORE ─── */
+  .float-score {
+    position: fixed;
+    font-family: 'Righteous', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    pointer-events: none;
+    z-index: 200;
+    animation: floatUp 0.8s ease forwards;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  }
+  @keyframes floatUp {
+    0%   { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-60px); }
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--navy-light); border-radius: 4px; }
+
+  /* ─── STREAK BAR ─── */
+  .streak-bar {
+    display: flex;
+    gap: 6px;
+    margin: 8px 0 4px;
+    align-items: center;
+    width: 100%;
+  }
+  .streak-dot {
+    width: 28px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--navy-mid);
+    transition: background 0.2s, transform 0.15s;
+    flex: 1;
+  }
+  .streak-dot.filled {
+    background: var(--yellow);
+    box-shadow: 0 0 6px rgba(251,191,36,0.5);
+  }
+  .streak-dot.filled.new {
+    animation: dotPop 0.3s ease;
+  }
+  @keyframes dotPop {
+    0%, 100% { transform: scaleY(1); }
+    50%       { transform: scaleY(1.6); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Starfield -->
+<div class="stars" id="stars"></div>
+
+<!-- Flash overlay -->
+<div class="flash-overlay" id="flashOverlay"></div>
+
+<!-- ═══════════ SCREEN: LANDING ═══════════ -->
+<div class="screen active" id="screenLanding">
+  <div class="mascot" id="mascotLanding">📚</div>
+  <div class="game-title">Si Paling<br>Baku!</div>
+  <div class="game-subtitle">Uji Kata · Asah KBBI</div>
+
+  <div class="divider"></div>
+
+  <div class="info-box">
+    <div class="info-item"><span>❤️</span><span>3 nyawa — jangan sampai habis!</span></div>
+    <div class="info-item"><span>⚡</span><span>5 jawaban benar = combo ×2</span></div>
+    <div class="info-item"><span>⏱️</span><span>Hanya 3 detik per kata</span></div>
+    <div class="info-item"><span>🏆</span><span>Kalahkan skor terbaikmu</span></div>
+  </div>
+
+  <button class="btn btn-primary" id="btnStart" onclick="showScreen('screenLevel')">
+    🚀 Mulai Main!
+  </button>
+
+  <div id="landingHighscore" style="margin-top:14px; font-size:0.82rem; color:var(--gray); font-weight:700;"></div>
+</div>
+
+<!-- ═══════════ SCREEN: LEVEL SELECT ═══════════ -->
+<div class="screen" id="screenLevel">
+  <div style="font-size:2.5rem; margin-bottom:4px;">🎯</div>
+  <div class="game-title" style="font-size:1.8rem;">Pilih Level</div>
+  <p style="color:var(--gray); font-size:0.88rem; margin-top:8px; text-align:center; font-weight:600;">
+    Seberapa yakin kamu soal KBBI?
+  </p>
+  <div class="divider"></div>
+
+  <button class="btn btn-level" onclick="startGame('pemula')">
+    <div class="level-emoji">🌱</div>
+    <span>Level Pemula</span>
+    <span class="level-desc">Kata sehari-hari yang sering salah → Apotek, Antre, Cabai</span>
+  </button>
+
+  <button class="btn btn-level" onclick="startGame('menengah')">
+    <div class="level-emoji">🔥</div>
+    <span>Level Menengah</span>
+    <span class="level-desc">Kata serapan asing yang menjebak → Hierarki, Karier, Subjek</span>
+  </button>
+
+  <button class="btn btn-level" onclick="startGame('ahli')">
+    <div class="level-emoji">💎</div>
+    <span>Level Ahli</span>
+    <span class="level-desc">Kata teknis dan serapan Arab → Azan, Zaman, Risiko</span>
+  </button>
+
+  <button class="btn btn-ghost" style="margin-top:8px;" onclick="showScreen('screenLanding')">← Kembali</button>
+</div>
+
+<!-- ═══════════ SCREEN: PLAYING ═══════════ -->
+<div class="screen" id="screenPlaying">
+  <!-- HUD -->
+  <div class="hud">
+    <div class="lives" id="livesDisplay">
+      <span class="life" id="life1">❤️</span>
+      <span class="life" id="life2">❤️</span>
+      <span class="life" id="life3">❤️</span>
+    </div>
+    <div class="score-box">
+      <div class="score-num" id="scoreDisplay">0</div>
+      <div class="score-label">Skor</div>
+    </div>
+    <div class="combo-box">
+      <div class="combo-num" id="comboDisplay">0</div>
+      <div class="combo-label">Streak</div>
+      <div id="multiplierBadge"></div>
+    </div>
+  </div>
+
+  <!-- Streak dots -->
+  <div class="streak-bar" id="streakBar">
+    <div class="streak-dot" id="dot0"></div>
+    <div class="streak-dot" id="dot1"></div>
+    <div class="streak-dot" id="dot2"></div>
+    <div class="streak-dot" id="dot3"></div>
+    <div class="streak-dot" id="dot4"></div>
+  </div>
+
+  <!-- Timer -->
+  <div class="timer-track">
+    <div class="timer-fill" id="timerFill"></div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-text" id="progressText">Kata 1</div>
+
+  <!-- Word Card -->
+  <div class="word-card" id="wordCard">
+    <div class="word-text" id="wordDisplay">—</div>
+    <div class="word-hint" id="wordHint">Baku atau tidak baku?</div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="action-row">
+    <button class="btn btn-green" id="btnBaku" onclick="answer(true)">✅ BAKU</button>
+    <button class="btn btn-red"   id="btnTidak" onclick="answer(false)">❌ TIDAK</button>
+  </div>
+
+  <button class="btn btn-ghost" style="margin-top:12px; font-size:0.82rem; padding:10px; color:var(--gray);" onclick="confirmQuit()">
+    Menyerah
+  </button>
+</div>
+
+<!-- ═══════════ SCREEN: CORRECTION ═══════════ -->
+<div class="screen" id="screenCorrection">
+  <div class="correction-card" id="correctionCard">
+    <div class="oops" id="correctionEmoji">😬</div>
+    <h2 id="correctionTitle">Ups, Salah!</h2>
+
+    <div class="correction-row" id="correctionRow"></div>
+
+    <div class="correction-def" id="correctionDef"></div>
+
+    <button class="btn btn-primary" id="btnLanjut" onclick="continueAfterCorrection()">
+      Lanjut ➜
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════ SCREEN: GAME OVER ═══════════ -->
+<div class="screen" id="screenGameover">
+  <div class="gameover-card">
+    <div style="font-size:3rem;" id="gameoverEmoji">💀</div>
+    <h1 id="gameoverTitle">Game Over!</h1>
+    <div class="final-score" id="finalScore">0</div>
+    <div style="font-size:0.8rem; color:var(--gray); font-weight:700; letter-spacing:1px;">POIN</div>
+
+    <div id="highscoreSection"></div>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-val" id="statWords">0</div>
+        <div class="stat-label">Kata Dijawab</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="statCorrect">0</div>
+        <div class="stat-label">Jawaban Benar</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="statBestStreak">0</div>
+        <div class="stat-label">Streak Terbaik</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="statAccuracy">0%</div>
+        <div class="stat-label">Akurasi</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn btn-primary" onclick="startGame(currentLevel)">🔄 Main Lagi</button>
+  <button class="btn btn-ghost" style="background:rgba(255,255,255,0.05);" onclick="showScreen('screenLevel')">🎯 Ganti Level</button>
+  <button class="btn btn-ghost" id="btnShare" onclick="shareWA()">💬 Bagikan ke WhatsApp</button>
+</div>
+
+<script>
+// ════════════════════════════════════════════════
+//  WORD BANK
+// ════════════════════════════════════════════════
+const WORD_BANK = {
+  // ── 60 entri = 30 pasang ──────────────────────
+  pemula: [
+    // Pasang lama (12 pasang)
+    { word:"Apotek",     isBaku:true,  pasangan:"Apotik",     definisi:"Toko yang menjual obat berdasarkan resep dokter atau tanpa resep." },
+    { word:"Apotik",     isBaku:false, pasangan:"Apotek",     definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Apotek'." },
+    { word:"Antre",      isBaku:true,  pasangan:"Antri",      definisi:"Berdiri berbaris menunggu giliran secara tertib." },
+    { word:"Antri",      isBaku:false, pasangan:"Antre",      definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Antre'." },
+    { word:"Izin",       isBaku:true,  pasangan:"Ijin",       definisi:"Pernyataan mengabulkan atau tidak melarang suatu permintaan." },
+    { word:"Ijin",       isBaku:false, pasangan:"Izin",       definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Izin'." },
+    { word:"Napas",      isBaku:true,  pasangan:"Nafas",      definisi:"Udara yang dihirup dan diembuskan melalui hidung atau mulut." },
+    { word:"Nafas",      isBaku:false, pasangan:"Napas",      definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Napas'." },
+    { word:"Nomor",      isBaku:true,  pasangan:"Nomer",      definisi:"Bilangan yang menunjukkan posisi atau urutan dalam suatu deret." },
+    { word:"Nomer",      isBaku:false, pasangan:"Nomor",      definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Nomor'." },
+    { word:"Cabai",      isBaku:true,  pasangan:"Cabe",       definisi:"Buah tanaman yang rasanya pedas, digunakan sebagai bumbu masak." },
+    { word:"Cabe",       isBaku:false, pasangan:"Cabai",      definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Cabai'." },
+    { word:"Jadwal",     isBaku:true,  pasangan:"Jadual",     definisi:"Daftar kegiatan atau rencana yang diatur menurut waktu tertentu." },
+    { word:"Jadual",     isBaku:false, pasangan:"Jadwal",     definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Jadwal'." },
+    { word:"Masjid",     isBaku:true,  pasangan:"Mesjid",     definisi:"Rumah ibadah bagi umat Islam untuk menunaikan salat." },
+    { word:"Mesjid",     isBaku:false, pasangan:"Masjid",     definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Masjid'." },
+    { word:"Pikir",      isBaku:true,  pasangan:"Fikir",      definisi:"Akal budi; yang terlintas dalam hati atau benak seseorang." },
+    { word:"Fikir",      isBaku:false, pasangan:"Pikir",      definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Pikir'." },
+    { word:"Telepon",    isBaku:true,  pasangan:"Telpon",     definisi:"Pesawat komunikasi yang mengirim dan menerima suara dari jarak jauh." },
+    { word:"Telpon",     isBaku:false, pasangan:"Telepon",    definisi:"Bentuk tidak baku (kependekan informal). Penulisan yang benar adalah 'Telepon'." },
+    { word:"Aktif",      isBaku:true,  pasangan:"Aktip",      definisi:"Giat bekerja atau berusaha; bergerak secara dinamis." },
+    { word:"Aktip",      isBaku:false, pasangan:"Aktif",      definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Aktif'." },
+    { word:"Foto",       isBaku:true,  pasangan:"Photo",      definisi:"Gambar yang dibuat menggunakan kamera dengan bantuan cahaya." },
+    { word:"Photo",      isBaku:false, pasangan:"Foto",       definisi:"Bentuk tidak baku (Inggris). Penulisan yang benar dalam bahasa Indonesia adalah 'Foto'." },
+    // Pasang baru (18 pasang)
+    { word:"Sekadar",    isBaku:true,  pasangan:"Sekedar",    definisi:"Hanya; tidak lebih dari; sebatas itu saja." },
+    { word:"Sekedar",    isBaku:false, pasangan:"Sekadar",    definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Sekadar'." },
+    { word:"Silakan",    isBaku:true,  pasangan:"Silahkan",   definisi:"Kata untuk mempersilakan orang lain melakukan sesuatu dengan sopan." },
+    { word:"Silahkan",   isBaku:false, pasangan:"Silakan",    definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Silakan'." },
+    { word:"Sopir",      isBaku:true,  pasangan:"Supir",      definisi:"Orang yang pekerjaannya mengemudikan mobil atau kendaraan bermotor lain." },
+    { word:"Supir",      isBaku:false, pasangan:"Sopir",      definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Sopir'." },
+    { word:"Kerupuk",    isBaku:true,  pasangan:"Krupuk",     definisi:"Makanan ringan yang dibuat dari adonan tepung, digoreng hingga mengembang." },
+    { word:"Krupuk",     isBaku:false, pasangan:"Kerupuk",    definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Kerupuk'." },
+    { word:"Mangkuk",    isBaku:true,  pasangan:"Mangkok",    definisi:"Wadah makanan atau minuman berbentuk setengah bola, berisi cekung." },
+    { word:"Mangkok",    isBaku:false, pasangan:"Mangkuk",    definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Mangkuk'." },
+    { word:"Miliar",     isBaku:true,  pasangan:"Milyar",     definisi:"Bilangan seribu juta (1.000.000.000)." },
+    { word:"Milyar",     isBaku:false, pasangan:"Miliar",     definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Miliar'." },
+    { word:"Rapi",       isBaku:true,  pasangan:"Rapih",      definisi:"Teratur dan bersih; tidak kusut atau berantakan." },
+    { word:"Rapih",      isBaku:false, pasangan:"Rapi",       definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Rapi'." },
+    { word:"Kaus",       isBaku:true,  pasangan:"Kaos",       definisi:"Pakaian dalam atau atasan tanpa kancing; juga berarti kaus kaki." },
+    { word:"Kaos",       isBaku:false, pasangan:"Kaus",       definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Kaus'." },
+    { word:"Proyek",     isBaku:true,  pasangan:"Projek",     definisi:"Rencana pekerjaan dengan sasaran khusus dan waktu penyelesaian yang tertentu." },
+    { word:"Projek",     isBaku:false, pasangan:"Proyek",     definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Proyek'." },
+    { word:"Museum",     isBaku:true,  pasangan:"Musium",     definisi:"Gedung tempat memamerkan dan menyimpan benda-benda bersejarah atau berkesenian." },
+    { word:"Musium",     isBaku:false, pasangan:"Museum",     definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Museum'." },
+    { word:"Praktik",    isBaku:true,  pasangan:"Praktek",    definisi:"Pelaksanaan secara nyata apa yang disebut dalam teori." },
+    { word:"Praktek",    isBaku:false, pasangan:"Praktik",    definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Praktik'." },
+    { word:"Beasiswa",   isBaku:true,  pasangan:"Biasiswa",   definisi:"Tunjangan yang diberikan kepada pelajar atau mahasiswa sebagai bantuan biaya belajar." },
+    { word:"Biasiswa",   isBaku:false, pasangan:"Beasiswa",   definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Beasiswa'." },
+    { word:"Terampil",   isBaku:true,  pasangan:"Trampil",    definisi:"Cakap dan cekatan dalam melakukan sesuatu; mahir." },
+    { word:"Trampil",    isBaku:false, pasangan:"Terampil",   definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Terampil'." },
+    { word:"Imbau",      isBaku:true,  pasangan:"Himbau",     definisi:"Mengajak atau menyerukan dengan sopan agar melakukan sesuatu." },
+    { word:"Himbau",     isBaku:false, pasangan:"Imbau",      definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Imbau'." },
+    { word:"Ubah",       isBaku:true,  pasangan:"Rubah",      definisi:"Menjadikan lain dari semula; ganti (bukan hewan rubah)." },
+    { word:"Rubah",      isBaku:false, pasangan:"Ubah",       definisi:"Bentuk tidak baku untuk kata kerja 'mengubah'. 'Rubah' adalah nama hewan." },
+    { word:"Atlet",      isBaku:true,  pasangan:"Atlit",      definisi:"Olahragawan; orang yang terlatih dalam olahraga tertentu." },
+    { word:"Atlit",      isBaku:false, pasangan:"Atlet",      definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Atlet'." },
+    { word:"Trofi",      isBaku:true,  pasangan:"Tropi",      definisi:"Piala atau penghargaan yang diberikan kepada pemenang perlombaan." },
+    { word:"Tropi",      isBaku:false, pasangan:"Trofi",      definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Trofi'." },
+    { word:"November",   isBaku:true,  pasangan:"Nopember",   definisi:"Bulan kesebelas dalam kalender Masehi." },
+    { word:"Nopember",   isBaku:false, pasangan:"November",   definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'November'." },
+    { word:"Februari",   isBaku:true,  pasangan:"Pebruari",   definisi:"Bulan kedua dalam kalender Masehi, berisi 28 atau 29 hari." },
+    { word:"Pebruari",   isBaku:false, pasangan:"Februari",   definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Februari'." },
+  ],
+
+  // ── 60 entri = 30 pasang ──────────────────────
+  menengah: [
+    // Pasang lama (12 pasang)
+    { word:"Subjek",       isBaku:true,  pasangan:"Subyek",      definisi:"Pokok pembicaraan dalam suatu kalimat; pelaku dalam kalimat aktif." },
+    { word:"Subyek",       isBaku:false, pasangan:"Subjek",      definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Subjek'." },
+    { word:"Hierarki",     isBaku:true,  pasangan:"Hirarki",     definisi:"Urutan tingkatan atau jabatan dalam suatu organisasi." },
+    { word:"Hirarki",      isBaku:false, pasangan:"Hierarki",    definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Hierarki'." },
+    { word:"Analisis",     isBaku:true,  pasangan:"Analisa",     definisi:"Penyelidikan suatu peristiwa untuk mengetahui keadaan sebenarnya." },
+    { word:"Analisa",      isBaku:false, pasangan:"Analisis",    definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Analisis'." },
+    { word:"Sistem",       isBaku:true,  pasangan:"Sistim",      definisi:"Perangkat unsur yang secara teratur saling berkaitan membentuk kesatuan." },
+    { word:"Sistim",       isBaku:false, pasangan:"Sistem",      definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Sistem'." },
+    { word:"Kualitas",     isBaku:true,  pasangan:"Kwalitas",    definisi:"Tingkat baik-buruknya sesuatu; kadar; derajat." },
+    { word:"Kwalitas",     isBaku:false, pasangan:"Kualitas",    definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Kualitas'." },
+    { word:"Teknik",       isBaku:true,  pasangan:"Tehnik",      definisi:"Cara membuat atau melakukan sesuatu yang berhubungan dengan seni atau ilmu." },
+    { word:"Tehnik",       isBaku:false, pasangan:"Teknik",      definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Teknik'." },
+    { word:"Nasihat",      isBaku:true,  pasangan:"Nasehat",     definisi:"Ajaran atau pelajaran baik; anjuran yang baik dari seseorang kepada orang lain." },
+    { word:"Nasehat",      isBaku:false, pasangan:"Nasihat",     definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Nasihat'." },
+    { word:"Hakikat",      isBaku:true,  pasangan:"Hakekat",     definisi:"Intisari atau dasar; kenyataan yang sebenarnya dari sesuatu." },
+    { word:"Hakekat",      isBaku:false, pasangan:"Hakikat",     definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Hakikat'." },
+    { word:"Kreativitas",  isBaku:true,  pasangan:"Kreatifitas", definisi:"Kemampuan untuk menciptakan hal baru atau berpikir dengan cara yang orisinal." },
+    { word:"Kreatifitas",  isBaku:false, pasangan:"Kreativitas", definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Kreativitas'." },
+    { word:"Karier",       isBaku:true,  pasangan:"Karir",       definisi:"Perkembangan dan kemajuan seseorang dalam kehidupan dan pekerjaannya." },
+    { word:"Karir",        isBaku:false, pasangan:"Karier",      definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Karier'." },
+    { word:"Konkret",      isBaku:true,  pasangan:"Kongkrit",    definisi:"Nyata; benar-benar ada dan dapat dirasakan atau dilihat secara langsung." },
+    { word:"Kongkrit",     isBaku:false, pasangan:"Konkret",     definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Konkret'." },
+    { word:"Frekuensi",    isBaku:true,  pasangan:"Frequensi",   definisi:"Jumlah getaran atau kejadian yang terjadi dalam satu satuan waktu." },
+    { word:"Frequensi",    isBaku:false, pasangan:"Frekuensi",   definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Frekuensi'." },
+    // Pasang baru (18 pasang)
+    { word:"Hipotesis",    isBaku:true,  pasangan:"Hipotesa",    definisi:"Sesuatu yang dianggap benar untuk alasan atau pengutaraan pendapat meski belum terbukti." },
+    { word:"Hipotesa",     isBaku:false, pasangan:"Hipotesis",   definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Hipotesis'." },
+    { word:"Presentasi",   isBaku:true,  pasangan:"Persentasi",  definisi:"Penyajian atau pertunjukan suatu karya atau gagasan kepada orang banyak." },
+    { word:"Persentasi",   isBaku:false, pasangan:"Presentasi",  definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Presentasi'." },
+    { word:"Manajemen",    isBaku:true,  pasangan:"Management",  definisi:"Penggunaan sumber daya secara efektif untuk mencapai sasaran yang diinginkan." },
+    { word:"Management",   isBaku:false, pasangan:"Manajemen",   definisi:"Bentuk tidak baku (Inggris). Penulisan yang benar dalam bahasa Indonesia adalah 'Manajemen'." },
+    { word:"Atmosfer",     isBaku:true,  pasangan:"Atmosfir",    definisi:"Lapisan udara yang menyelubungi bumi atau benda langit lainnya." },
+    { word:"Atmosfir",     isBaku:false, pasangan:"Atmosfer",    definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Atmosfer'." },
+    { word:"Paragraf",     isBaku:true,  pasangan:"Paragrap",    definisi:"Bagian bab dalam suatu karangan, biasanya mengandung satu ide pokok." },
+    { word:"Paragrap",     isBaku:false, pasangan:"Paragraf",    definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Paragraf'." },
+    { word:"Efisien",      isBaku:true,  pasangan:"Efisient",    definisi:"Tepat atau sesuai untuk mengerjakan sesuatu dengan tidak membuang waktu dan biaya." },
+    { word:"Efisient",     isBaku:false, pasangan:"Efisien",     definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Efisien'." },
+    { word:"Inovasi",      isBaku:true,  pasangan:"Innovasi",    definisi:"Pemasukan atau pengenalan hal-hal baru; pembaruan." },
+    { word:"Innovasi",     isBaku:false, pasangan:"Inovasi",     definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Inovasi' (satu 'n')." },
+    { word:"Sintesis",     isBaku:true,  pasangan:"Sintesa",     definisi:"Paduan berbagai pengertian atau hal sehingga merupakan kesatuan yang selaras." },
+    { word:"Sintesa",      isBaku:false, pasangan:"Sintesis",    definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Sintesis'." },
+    { word:"Subjektif",    isBaku:true,  pasangan:"Subyektif",   definisi:"Mengenai atau menurut pandangan sendiri; tidak langsung mengenai pokok atau objeknya." },
+    { word:"Subyektif",    isBaku:false, pasangan:"Subjektif",   definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Subjektif'." },
+    { word:"Manajer",      isBaku:true,  pasangan:"Manager",     definisi:"Orang yang berwenang dan bertanggung jawab dalam mengelola suatu organisasi." },
+    { word:"Manager",      isBaku:false, pasangan:"Manajer",     definisi:"Bentuk tidak baku (Inggris). Penulisan yang benar dalam bahasa Indonesia adalah 'Manajer'." },
+    { word:"Kolaborasi",   isBaku:true,  pasangan:"Colaborasi",  definisi:"Kerja sama yang dilakukan oleh dua pihak atau lebih untuk mencapai tujuan bersama." },
+    { word:"Colaborasi",   isBaku:false, pasangan:"Kolaborasi",  definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Kolaborasi'." },
+    { word:"Apostrof",     isBaku:true,  pasangan:"Apostrop",    definisi:"Tanda baca berupa koma di atas (') yang digunakan dalam penulisan tertentu." },
+    { word:"Apostrop",     isBaku:false, pasangan:"Apostrof",    definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Apostrof'." },
+    { word:"Kategori",     isBaku:true,  pasangan:"Katagori",    definisi:"Golongan atau kelas dari suatu hal berdasarkan kriteria tertentu." },
+    { word:"Katagori",     isBaku:false, pasangan:"Kategori",    definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Kategori'." },
+    { word:"Standar",      isBaku:true,  pasangan:"Standard",    definisi:"Ukuran tertentu yang dipakai sebagai patokan; sesuatu yang dianggap tetap nilainya." },
+    { word:"Standard",     isBaku:false, pasangan:"Standar",     definisi:"Bentuk tidak baku (Inggris). Penulisan yang benar dalam bahasa Indonesia adalah 'Standar'." },
+    { word:"Trotoar",      isBaku:true,  pasangan:"Trotoir",     definisi:"Bagian tepi jalan yang dikhususkan untuk pejalan kaki." },
+    { word:"Trotoir",      isBaku:false, pasangan:"Trotoar",     definisi:"Bentuk tidak baku (Belanda). Penulisan yang benar dalam bahasa Indonesia adalah 'Trotoar'." },
+    { word:"Asas",         isBaku:true,  pasangan:"Azas",        definisi:"Dasar; sesuatu yang menjadi tumpuan berpikir atau berpendapat." },
+    { word:"Azas",         isBaku:false, pasangan:"Asas",        definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Asas'." },
+    { word:"Kuota",        isBaku:true,  pasangan:"Quota",       definisi:"Jatah; jumlah yang sudah ditetapkan sebagai bagian dari keseluruhan." },
+    { word:"Quota",        isBaku:false, pasangan:"Kuota",       definisi:"Bentuk tidak baku (Inggris). Penulisan yang benar dalam bahasa Indonesia adalah 'Kuota'." },
+  ],
+
+  // ── 60 entri = 30 pasang ──────────────────────
+  ahli: [
+    // Pasang lama (12 pasang)
+    { word:"Embus",      isBaku:true,  pasangan:"Hembus",     definisi:"Tiupan; semburan angin atau udara yang keluar." },
+    { word:"Hembus",     isBaku:false, pasangan:"Embus",      definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Embus'." },
+    { word:"Azan",       isBaku:true,  pasangan:"Adzan",      definisi:"Seruan untuk mengajak umat Islam melaksanakan salat." },
+    { word:"Adzan",      isBaku:false, pasangan:"Azan",       definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Azan'." },
+    { word:"Rezeki",     isBaku:true,  pasangan:"Rejeki",     definisi:"Segala sesuatu yang dipakai untuk memelihara kehidupan; pendapatan atau penghasilan." },
+    { word:"Rejeki",     isBaku:false, pasangan:"Rezeki",     definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Rezeki'." },
+    { word:"Zaman",      isBaku:true,  pasangan:"Jaman",      definisi:"Masa; kala; waktu tertentu dalam sejarah." },
+    { word:"Jaman",      isBaku:false, pasangan:"Zaman",      definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Zaman'." },
+    { word:"Risiko",     isBaku:true,  pasangan:"Resiko",     definisi:"Kemungkinan terjadinya peristiwa yang merugikan; bahaya yang mungkin timbul." },
+    { word:"Resiko",     isBaku:false, pasangan:"Risiko",     definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Risiko'." },
+    { word:"Metode",     isBaku:true,  pasangan:"Metoda",     definisi:"Cara yang teratur dan sistematis untuk pelaksanaan sesuatu." },
+    { word:"Metoda",     isBaku:false, pasangan:"Metode",     definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Metode'." },
+    { word:"Objek",      isBaku:true,  pasangan:"Obyek",      definisi:"Benda atau hal yang dijadikan sasaran penelitian atau pembicaraan." },
+    { word:"Obyek",      isBaku:false, pasangan:"Objek",      definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Objek'." },
+    { word:"Karisma",    isBaku:true,  pasangan:"Kharisma",   definisi:"Keadaan atau bakat yang dihubungkan dengan kemampuan memimpin secara alami." },
+    { word:"Kharisma",   isBaku:false, pasangan:"Karisma",    definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Karisma'." },
+    { word:"Sinkron",    isBaku:true,  pasangan:"Singkron",   definisi:"Terjadi atau bergerak pada waktu yang sama; serentak." },
+    { word:"Singkron",   isBaku:false, pasangan:"Sinkron",    definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Sinkron'." },
+    { word:"Efektif",    isBaku:true,  pasangan:"Efektip",    definisi:"Ada efeknya; manjur; dapat membawa hasil sesuai dengan yang dimaksudkan." },
+    { word:"Efektip",    isBaku:false, pasangan:"Efektif",    definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Efektif'." },
+    { word:"Wujud",      isBaku:true,  pasangan:"Ujud",       definisi:"Rupa dan bentuk yang dapat diraba dan dilihat; keadaan yang nyata." },
+    { word:"Ujud",       isBaku:false, pasangan:"Wujud",      definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Wujud'." },
+    { word:"Syukur",     isBaku:true,  pasangan:"Sukur",      definisi:"Rasa terima kasih kepada Allah atas segala nikmat dan karunia yang diberikan." },
+    { word:"Sukur",      isBaku:false, pasangan:"Syukur",     definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Syukur'." },
+    // Pasang baru (18 pasang)
+    { word:"Salat",      isBaku:true,  pasangan:"Shalat",     definisi:"Ibadah yang wajib dilakukan umat Islam pada waktu tertentu, dimulai dengan takbir." },
+    { word:"Shalat",     isBaku:false, pasangan:"Salat",      definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Salat'." },
+    { word:"Musala",     isBaku:true,  pasangan:"Mushola",    definisi:"Rumah kecil untuk salat; tempat ibadah yang lebih kecil dari masjid." },
+    { word:"Mushola",    isBaku:false, pasangan:"Musala",     definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Musala'." },
+    { word:"Takwa",      isBaku:true,  pasangan:"Taqwa",      definisi:"Kepatuhan kepada Allah dengan melaksanakan perintah-Nya dan menjauhi larangan-Nya." },
+    { word:"Taqwa",      isBaku:false, pasangan:"Takwa",      definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Takwa'." },
+    { word:"Akidah",     isBaku:true,  pasangan:"Aqidah",     definisi:"Keyakinan dasar; kepercayaan yang teguh kepada Tuhan dan ajaran agama." },
+    { word:"Aqidah",     isBaku:false, pasangan:"Akidah",     definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Akidah'." },
+    { word:"Khotbah",    isBaku:true,  pasangan:"Khutbah",    definisi:"Pidato keagamaan yang disampaikan di masjid atau tempat ibadah lainnya." },
+    { word:"Khutbah",    isBaku:false, pasangan:"Khotbah",    definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Khotbah'." },
+    { word:"Tobat",      isBaku:true,  pasangan:"Taubat",     definisi:"Penyesalan atas dosa yang telah diperbuat dan niat tidak akan mengulanginya." },
+    { word:"Taubat",     isBaku:false, pasangan:"Tobat",      definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Tobat'." },
+    { word:"Gaib",       isBaku:true,  pasangan:"Ghoib",      definisi:"Tersembunyi; tidak tampak; tidak dapat dijangkau oleh panca indera." },
+    { word:"Ghoib",      isBaku:false, pasangan:"Gaib",       definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Gaib'." },
+    { word:"Sah",        isBaku:true,  pasangan:"Syah",       definisi:"Sudah benar dan berlaku menurut hukum; absah." },
+    { word:"Syah",       isBaku:false, pasangan:"Sah",        definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Sah' (bukan gelar raja)." },
+    { word:"Ikhlas",     isBaku:true,  pasangan:"Iklas",      definisi:"Tulus hati; tidak mengharapkan imbalan atas sesuatu yang diberikan." },
+    { word:"Iklas",      isBaku:false, pasangan:"Ikhlas",     definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Ikhlas'." },
+    { word:"Makhluk",    isBaku:true,  pasangan:"Mahluk",     definisi:"Sesuatu yang diciptakan Tuhan; segala yang hidup, termasuk manusia, hewan, dan jin." },
+    { word:"Mahluk",     isBaku:false, pasangan:"Makhluk",    definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Makhluk'." },
+    { word:"Berkah",     isBaku:true,  pasangan:"Barokah",    definisi:"Karunia Tuhan yang mendatangkan kebaikan; restu; tuah." },
+    { word:"Barokah",    isBaku:false, pasangan:"Berkah",     definisi:"Bentuk tidak baku (Arab dialek). Penulisan yang benar dalam bahasa Indonesia adalah 'Berkah'." },
+    { word:"Kaidah",     isBaku:true,  pasangan:"Kaedah",     definisi:"Rumusan asas yang menjadi hukum; aturan yang sudah pasti." },
+    { word:"Kaedah",     isBaku:false, pasangan:"Kaidah",     definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Kaidah'." },
+    { word:"Khilaf",     isBaku:true,  pasangan:"Kilaf",      definisi:"Salah; keliru; tidak sengaja berbuat kesalahan." },
+    { word:"Kilaf",      isBaku:false, pasangan:"Khilaf",     definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Khilaf'." },
+    { word:"Jenazah",    isBaku:true,  pasangan:"Jenasah",    definisi:"Mayat manusia; tubuh yang sudah tidak bernyawa." },
+    { word:"Jenasah",    isBaku:false, pasangan:"Jenazah",    definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Jenazah'." },
+    { word:"Diagnosis",  isBaku:true,  pasangan:"Diagnosa",   definisi:"Penentuan jenis penyakit dengan cara meneliti gejalanya secara ilmiah." },
+    { word:"Diagnosa",   isBaku:false, pasangan:"Diagnosis",  definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Diagnosis'." },
+    { word:"Sunah",      isBaku:true,  pasangan:"Sunnah",     definisi:"Perbuatan, perkataan, dan ketetapan Nabi Muhammad yang menjadi pedoman umat Islam." },
+    { word:"Sunnah",     isBaku:false, pasangan:"Sunah",      definisi:"Bentuk tidak baku (Arab). Penulisan yang benar dalam bahasa Indonesia adalah 'Sunah'." },
+    { word:"Mufakat",    isBaku:true,  pasangan:"Mupakat",    definisi:"Kata sepakat; hasil perundingan bersama yang disetujui semua pihak." },
+    { word:"Mupakat",    isBaku:false, pasangan:"Mufakat",    definisi:"Bentuk tidak baku. Penulisan yang benar adalah 'Mufakat'." },
+  ]
+};
+
+// ════════════════════════════════════════════════
+//  GAME STATE
+// ════════════════════════════════════════════════
+let currentLevel   = 'pemula';
+let lives          = 3;
+let score          = 0;
+let streak         = 0;
+let bestStreak     = 0;
+let multiplier     = 1;
+let wordsAnswered  = 0;
+let correctAnswers = 0;
+let wordsQueue     = [];
+let currentWord    = null;
+let timerInterval  = null;
+let timerValue     = 100;
+let canAnswer      = true;
+let lastWrongWord  = null;
+const TIMER_MS     = 3000;
+const TIMER_TICK   = 50;
+
+// ════════════════════════════════════════════════
+//  STARS
+// ════════════════════════════════════════════════
+function generateStars() {
+  const container = document.getElementById('stars');
+  for (let i = 0; i < 40; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    star.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      --d:${2+Math.random()*4}s;
+      --delay:${Math.random()*3}s;
+    `;
+    container.appendChild(star);
+  }
+}
+
+// ════════════════════════════════════════════════
+//  SCREEN NAVIGATION
+// ════════════════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  el.classList.add('active');
+  // Scroll to top
+  window.scrollTo(0, 0);
+}
+
+// ════════════════════════════════════════════════
+//  GAME INIT
+// ════════════════════════════════════════════════
+function startGame(level) {
+  currentLevel   = level;
+  lives          = 3;
+  score          = 0;
+  streak         = 0;
+  bestStreak     = 0;
+  multiplier     = 1;
+  wordsAnswered  = 0;
+  correctAnswers = 0;
+  canAnswer      = true;
+
+  // Shuffle words
+  wordsQueue = shuffle([...WORD_BANK[level]]);
+
+  updateHUD();
+  updateStreakDots();
+  showScreen('screenPlaying');
+  nextWord();
+}
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+// ════════════════════════════════════════════════
+//  WORD LOGIC
+// ════════════════════════════════════════════════
+function nextWord() {
+  if (wordsQueue.length === 0) {
+    // Refill and shuffle again
+    wordsQueue = shuffle([...WORD_BANK[currentLevel]]);
+  }
+  currentWord  = wordsQueue.pop();
+  canAnswer    = true;
+
+  // Animate card
+  const card = document.getElementById('wordCard');
+  card.classList.remove('flip', 'shake', 'correct-flash');
+  void card.offsetWidth; // reflow
+  card.classList.add('flip');
+
+  document.getElementById('wordDisplay').textContent = currentWord.word;
+  document.getElementById('progressText').textContent = `Kata ke-${wordsAnswered + 1}`;
+
+  startTimer();
+}
+
+// ════════════════════════════════════════════════
+//  TIMER
+// ════════════════════════════════════════════════
+function startTimer() {
+  clearInterval(timerInterval);
+  timerValue = 100;
+  updateTimerBar();
+
+  timerInterval = setInterval(() => {
+    timerValue -= (TIMER_TICK / TIMER_MS) * 100;
+    if (timerValue <= 0) {
+      timerValue = 0;
+      updateTimerBar();
+      clearInterval(timerInterval);
+      timeUp();
+    } else {
+      updateTimerBar();
+    }
+  }, TIMER_TICK);
+}
+
+function updateTimerBar() {
+  const fill = document.getElementById('timerFill');
+  fill.style.width = timerValue + '%';
+  // Color shift: green → yellow → red
+  const pos = 100 - timerValue; // 0=full(green) → 100=empty(red)
+  fill.style.backgroundPosition = `${pos}% center`;
+}
+
+function stopTimer() {
+  clearInterval(timerInterval);
+}
+
+// ════════════════════════════════════════════════
+//  ANSWER HANDLING
+// ════════════════════════════════════════════════
+function answer(playerSaysBaku) {
+  if (!canAnswer) return;
+  canAnswer = false;
+  stopTimer();
+  wordsAnswered++;
+
+  const isCorrect = (playerSaysBaku === currentWord.isBaku);
+
+  if (isCorrect) {
+    handleCorrect();
+  } else {
+    handleWrong(false);
+  }
+}
+
+function handleCorrect() {
+  streak++;
+  correctAnswers++;
+  if (streak > bestStreak) bestStreak = streak;
+
+  // Update multiplier every 5 streak
+  multiplier = Math.min(1 + Math.floor(streak / 5), 5);
+
+  const points = 10 * multiplier;
+  score += points;
+
+  // Show floating score
+  showFloatScore(`+${points}`, streak > 0 && streak % 5 === 0 ? '#fbbf24' : '#22c55e');
+
+  // Flash
+  flashScreen('correct');
+
+  // Animate card
+  const card = document.getElementById('wordCard');
+  card.classList.remove('shake');
+  void card.offsetWidth;
+  card.classList.add('correct-flash');
+
+  updateHUD();
+  updateStreakDots(true);
+
+  setTimeout(nextWord, 400);
+}
+
+function handleWrong(isTimeout) {
+  streak = 0;
+  multiplier = 1;
+  lives--;
+
+  lastWrongWord = currentWord;
+
+  flashScreen('wrong');
+
+  const card = document.getElementById('wordCard');
+  card.classList.remove('correct-flash');
+  void card.offsetWidth;
+  card.classList.add('shake');
+
+  updateHUD();
+  updateStreakDots();
+
+  if (lives <= 0) {
+    setTimeout(() => showGameOver(), 500);
+  } else {
+    setTimeout(() => showCorrection(isTimeout), 500);
+  }
+}
+
+function timeUp() {
+  if (!canAnswer) return;
+  canAnswer = false;
+  wordsAnswered++;
+  handleWrong(true);
+}
+
+// ════════════════════════════════════════════════
+//  CORRECTION SCREEN
+// ════════════════════════════════════════════════
+function showCorrection(isTimeout) {
+  const w = lastWrongWord;
+
+  if (isTimeout) {
+    // Show timeout message
+    const card = document.getElementById('correctionCard');
+    card.className = 'timeout-correction';
+    card.innerHTML = `
+      <div style="font-size:3rem;">⏰</div>
+      <h2>Waktu Habis!</h2>
+      <p style="color:var(--gray); font-size:0.9rem; margin:8px 0 16px; line-height:1.6;">
+        Kata <strong style="color:var(--white);">${w.word}</strong> adalah
+        <strong style="color:${w.isBaku ? 'var(--green)' : 'var(--red)'};">
+          ${w.isBaku ? '✅ BAKU' : '❌ TIDAK BAKU'}
+        </strong>
+      </p>
+      <p style="color:var(--gray); font-size:0.82rem; font-style:italic; margin-bottom:16px;">${w.definisi}</p>
+      <button class="btn btn-primary" onclick="continueAfterCorrection()">Lanjut ➜</button>
+    `;
+  } else {
+    const card = document.getElementById('correctionCard');
+    card.className = 'correction-card';
+
+    const wrongWord  = w.word;
+    const rightWord  = w.isBaku ? w.word : w.pasangan;
+    const wrongLabel = w.isBaku ? w.pasangan : w.word;
+
+    let rowHtml;
+    if (w.isBaku) {
+      // Player said tidak baku but it's actually baku
+      rowHtml = `
+        <div class="word-wrong">${wrongLabel} ❌</div>
+        <div class="correction-arrow">→</div>
+        <div class="word-right">${rightWord} ✅</div>
+      `;
+    } else {
+      // Player said baku but it's actually not baku
+      rowHtml = `
+        <div class="word-wrong">${wrongLabel} ❌</div>
+        <div class="correction-arrow">→</div>
+        <div class="word-right">${rightWord} ✅</div>
+      `;
+    }
+
+    document.getElementById('correctionEmoji').textContent = ['😬','😅','🤔','😵'][Math.floor(Math.random()*4)];
+    document.getElementById('correctionTitle').textContent = 'Ups, Salah!';
+    document.getElementById('correctionRow').innerHTML = rowHtml;
+    document.getElementById('correctionDef').textContent = `📖 ${w.definisi}`;
+    document.getElementById('btnLanjut').textContent = 'Lanjut ➜';
+  }
+
+  showScreen('screenCorrection');
+}
+
+function continueAfterCorrection() {
+  showScreen('screenPlaying');
+  nextWord();
+}
+
+// ════════════════════════════════════════════════
+//  HUD UPDATE
+// ════════════════════════════════════════════════
+function updateHUD() {
+  // Score
+  document.getElementById('scoreDisplay').textContent = score;
+
+  // Lives
+  for (let i = 1; i <= 3; i++) {
+    const el = document.getElementById(`life${i}`);
+    if (i <= lives) {
+      el.classList.remove('lost');
+      el.textContent = '❤️';
+    } else {
+      el.classList.add('lost');
+      el.textContent = '🖤';
+    }
+  }
+
+  // Combo / streak
+  const comboEl = document.getElementById('comboDisplay');
+  comboEl.textContent = streak;
+  comboEl.classList.remove('bump');
+  void comboEl.offsetWidth;
+  if (streak > 0) comboEl.classList.add('bump');
+
+  // Multiplier badge
+  const badge = document.getElementById('multiplierBadge');
+  if (multiplier > 1) {
+    badge.innerHTML = `<span class="multiplier-badge">${multiplier}× COMBO!</span>`;
+  } else {
+    badge.innerHTML = '';
+  }
+}
+
+function updateStreakDots(newFill = false) {
+  const pos = streak % 5;
+  for (let i = 0; i < 5; i++) {
+    const dot = document.getElementById(`dot${i}`);
+    dot.classList.remove('filled', 'new');
+    if (streak === 0) continue;
+    if (i < pos || pos === 0) {
+      dot.classList.add('filled');
+      if (newFill && i === (pos === 0 ? 4 : pos - 1)) {
+        dot.classList.add('new');
+      }
+    }
+  }
+  // If streak % 5 === 0 and streak > 0, all dots lit briefly then reset
+  if (streak > 0 && streak % 5 === 0) {
+    for (let i = 0; i < 5; i++) {
+      const dot = document.getElementById(`dot${i}`);
+      dot.classList.add('filled', 'new');
+    }
+    setTimeout(() => {
+      for (let i = 0; i < 5; i++) {
+        document.getElementById(`dot${i}`).classList.remove('filled', 'new');
+      }
+    }, 400);
+  }
+}
+
+// ════════════════════════════════════════════════
+//  GAME OVER
+// ════════════════════════════════════════════════
+function showGameOver() {
+  stopTimer();
+  const accuracy = wordsAnswered > 0 ? Math.round((correctAnswers / wordsAnswered) * 100) : 0;
+
+  document.getElementById('finalScore').textContent    = score;
+  document.getElementById('statWords').textContent     = wordsAnswered;
+  document.getElementById('statCorrect').textContent   = correctAnswers;
+  document.getElementById('statBestStreak').textContent= bestStreak;
+  document.getElementById('statAccuracy').textContent  = accuracy + '%';
+
+  // Emoji based on performance
+  let emoji = '💀', title = 'Game Over!';
+  if (accuracy >= 80) { emoji = '🏆'; title = 'Luar Biasa!'; }
+  else if (accuracy >= 60) { emoji = '👏'; title = 'Cukup Bagus!'; }
+  else if (accuracy >= 40) { emoji = '😅'; title = 'Lumayan Juga!'; }
+
+  document.getElementById('gameoverEmoji').textContent = emoji;
+  document.getElementById('gameoverTitle').textContent  = title;
+
+  // High score
+  const hsKey = `sipb_hs_${currentLevel}`;
+  const prev  = parseInt(localStorage.getItem(hsKey)) || 0;
+  let hsHtml  = '';
+  if (score > prev) {
+    localStorage.setItem(hsKey, score);
+    hsHtml = `<div class="highscore-badge new-record">🏆 Rekor Baru! ${score} poin</div>`;
+  } else if (prev > 0) {
+    hsHtml = `<div class="highscore-badge">🏅 Rekor: ${prev} poin</div>`;
+  }
+  document.getElementById('highscoreSection').innerHTML = hsHtml;
+
+  showScreen('screenGameover');
+  updateLandingHighscore();
+}
+
+// ════════════════════════════════════════════════
+//  FLASH & FLOAT
+// ════════════════════════════════════════════════
+function flashScreen(type) {
+  const el = document.getElementById('flashOverlay');
+  el.className = `flash-overlay ${type} show`;
+  setTimeout(() => el.classList.remove('show'), 200);
+}
+
+function showFloatScore(text, color) {
+  const el = document.createElement('div');
+  el.className = 'float-score';
+  el.textContent = text;
+  el.style.cssText = `color:${color}; left:50%; top:40%; transform:translateX(-50%);`;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 900);
+}
+
+// ════════════════════════════════════════════════
+//  MISC
+// ════════════════════════════════════════════════
+function confirmQuit() {
+  if (confirm('Yakin mau menyerah? Skor kamu tidak akan tersimpan.')) {
+    stopTimer();
+    showScreen('screenLevel');
+  }
+}
+
+function shareWA() {
+  const lvlName = { pemula:'Pemula', menengah:'Menengah', ahli:'Ahli' }[currentLevel];
+  const acc = wordsAnswered > 0 ? Math.round((correctAnswers/wordsAnswered)*100) : 0;
+  const text = encodeURIComponent(
+    `🏆 Si Paling Baku!\n` +
+    `Level: ${lvlName}\n` +
+    `Skor: ${score} poin\n` +
+    `Streak Terbaik: ${bestStreak}x\n` +
+    `Akurasi: ${acc}%\n\n` +
+    `Kamu bisa ngalahin gue? 🔥`
+  );
+  window.open(`https://wa.me/?text=${text}`, '_blank');
+}
+
+function updateLandingHighscore() {
+  const levels = ['pemula','menengah','ahli'];
+  let scores = levels.map(l => {
+    const v = parseInt(localStorage.getItem(`sipb_hs_${l}`));
+    return v ? `${l[0].toUpperCase()+l.slice(1)}: ${v}` : null;
+  }).filter(Boolean);
+  const el = document.getElementById('landingHighscore');
+  if (el && scores.length) {
+    el.innerHTML = `🏅 Rekor Terbaikmu &nbsp;|&nbsp; ${scores.join(' &nbsp;·&nbsp; ')}`;
+  }
+}
+
+// ════════════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════════════
+generateStars();
+updateLandingHighscore();
+</script>
+</body>
+</html>
