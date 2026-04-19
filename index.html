@@ -38,7 +38,12 @@ body{font-family:'Nunito',sans-serif;background:var(--navy);background-image:rad
 .mode-name{font-weight:900;font-size:1.05rem;color:var(--white);margin-bottom:3px}
 .mode-desc{font-size:.78rem;color:var(--gray);font-weight:600;line-height:1.4}
 .mode-badge{font-size:.65rem;font-weight:800;padding:2px 8px;border-radius:99px;display:inline-block;margin-top:4px}
-.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  width: 100%;
+}
 .cat-card{background:var(--card);border:2px solid transparent;border-radius:16px;padding:16px 14px;cursor:pointer;transition:border-color .2s,transform .15s;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
 .cat-card:hover{transform:translateY(-2px)}
 .cat-card:active{transform:scale(.96)}
@@ -46,6 +51,11 @@ body{font-family:'Nunito',sans-serif;background:var(--navy);background-image:rad
 .cat-card.c-sr{border-color:rgba(167,139,250,.3)} .cat-card.c-sr:hover{border-color:var(--purple)}
 .cat-card.c-ag{border-color:rgba(251,191,36,.3)} .cat-card.c-ag:hover{border-color:var(--yellow)}
 .cat-card.c-all{border-color:rgba(251,146,60,.3);grid-column:1/-1} .cat-card.c-all:hover{border-color:var(--orange)}
+/* Tambahan warna kartu kategori baru */
+.cat-card.c-kp{border-color:rgba(239,68,68,.3)} .cat-card.c-kp:hover{border-color:var(--red)} 
+.cat-card.c-kd{border-color:rgba(59,130,246,.3)} .cat-card.c-kd:hover{border-color:#3b82f6}
+.cat-card.c-tb{border-color:rgba(16,185,129,.3)} .cat-card.c-tb:hover{border-color:#10b981}
+
 .cat-emoji{font-size:1.8rem}
 .cat-name{font-weight:800;font-size:.9rem;color:var(--white)}
 .cat-count{font-size:.72rem;color:var(--gray);font-weight:700}
@@ -236,8 +246,23 @@ body{font-family:'Nunito',sans-serif;background:var(--navy);background-image:rad
   <div class="cat-grid">
     <div class="cat-card c-all" onclick="startGame('kat','semua')">
       <div class="cat-emoji">🌟</div>
-      <div class="cat-name">Semua Kategori</div>
-      <div class="cat-count" style="color:var(--orange)">90 pasang · Campur semua</div>
+      <div class="cat-name">Campuran PUEBI</div>
+      <div class="cat-count" id="cntAll">— pasang</div>
+    </div>
+    <div class="cat-card c-kp" onclick="startGame('kat','kapital')">
+      <div class="cat-emoji">🅰️</div>
+      <div class="cat-name">Huruf Kapital</div>
+      <div class="cat-count" id="cntKp">— pasang</div>
+    </div>
+    <div class="cat-card c-kd" onclick="startGame('kat','kata_depan')">
+      <div class="cat-emoji">🔗</div>
+      <div class="cat-name">Penulisan Kata</div>
+      <div class="cat-count" id="cntKd">— pasang</div>
+    </div>
+    <div class="cat-card c-tb" onclick="startGame('kat','tanda_baca')">
+      <div class="cat-emoji">, :</div>
+      <div class="cat-name">Tanda Baca</div>
+      <div class="cat-count" id="cntTb">— pasang</div>
     </div>
     <div class="cat-card c-ej" onclick="startGame('kat','ejaan')">
       <div class="cat-emoji">✏️</div>
@@ -256,6 +281,7 @@ body{font-family:'Nunito',sans-serif;background:var(--navy);background-image:rad
     </div>
   </div>
   <button class="btn btn-ghost" onclick="go('sMode')" style="margin-top:16px">← Kembali</button>
+</div>
 </div>
 
 <!-- ══ PLAYING ══ -->
@@ -554,7 +580,25 @@ ahli:[
 {w:"Sunnah",b:0,p:"Sunah",k:"agama",d:"Bentuk tidak baku (Arab). Penulisan yang benar dalam bahasa Indonesia adalah 'Sunah'."},
 {w:"Mufakat",b:1,p:"Mupakat",k:"agama",d:"Kata sepakat; hasil perundingan bersama yang disetujui semua pihak."},
 {w:"Mupakat",b:0,p:"Mufakat",k:"agama",d:"Bentuk tidak baku. Penulisan yang benar adalah 'Mufakat'."},
-]};
+],
+
+kapital: [
+  {w: "Sultan Hamengkubuwono", b:1, p:"sultan Hamengkubuwono", k:"kapital", d:"Sesuai EYD V: Gelar kehormatan, keturunan, dan keagamaan yang diikuti nama orang ditulis kapital."},
+  {w: "menjadi sultan", b:1, p:"menjadi Sultan", k:"kapital", d:"Sesuai EYD V: Nama gelar yang tidak diikuti nama orang ditulis dengan huruf kecil."},
+  {w: "Selat Sunda", b:1, p:"selat Sunda", k:"kapital", d:"Sesuai EYD V: Unsur nama geografi yang diikuti nama diri ditulis kapital."},
+  {w: "mandi di selat", b:1, p:"mandi di Selat", k:"kapital", d:"Sesuai EYD V: Nama geografi yang tidak diikuti nama diri ditulis kecil."}
+],
+kata_depan: [
+  {w: "di atas", b:1, p:"diatas", k:"kata_depan", d:"Sesuai EYD V: Kata depan 'di' dan 'ke' yang menunjukkan arah atau tempat wajib ditulis terpisah."},
+  {w: "dimakan", b:1, p:"di makan", k:"kata_depan", d:"Sesuai EYD V: 'di-' sebagai awalan pembentuk kata kerja pasif harus ditulis serangkai."},
+  {w: "pascapanen", b:1, p:"pasca panen", k:"kata_depan", d:"Sesuai EYD V: Bentuk terikat (pasca-, antar-, multi-, pro-) ditulis serangkai dengan kata dasarnya."},
+  {w: "walaupun", b:1, p:"walau pun", k:"kata_depan", d:"Sesuai EYD V: Partikel 'pun' pada konjungsi baku (walaupun, meskipun, adapun) ditulis serangkai."}
+],
+tanda_baca: [
+  {w: "Rp50.000,00", b:1, p:"Rp 50.000,00", k:"tanda_baca", d:"Sesuai EYD V: Simbol mata uang (Rp) tidak diberi spasi dengan angka yang mengikutinya."},
+  {w: "Oleh karena itu,", b:1, p:"Oleh karena itu", k:"tanda_baca", d:"Sesuai EYD V: Tanda koma wajib dipakai di belakang kata/ungkapan penghubung antarkalimat."}
+]
+};
 
 // ══════════════════════════════════════════════════════
 // KALIMAT BANK (Tap the Error) — 25 kalimat
@@ -585,11 +629,17 @@ const K=[
 {s:["Mushola","itu","baru","saja","direnovasi."],e:"Mushola",f:"Musala",d:"Penulisan yang benar adalah 'Musala', bukan 'Mushola'."},
 {s:["Ia","mendapat","biasiswa","dari","pemerintah."],e:"biasiswa",f:"beasiswa",d:"Penulisan yang benar adalah 'beasiswa', bukan 'biasiswa'."},
 {s:["Sistem","itu","menggunakan","tehnik","terbaru."],e:"tehnik",f:"teknik",d:"Penulisan yang benar adalah 'teknik', bukan 'tehnik'."},
+// Tambahkan ke dalam array const K = [ ... ]
+{s:["Rapat","itu","dihadiri","oleh:","ketua,","sekretaris,","dan","anggota."], e:"oleh:", f:"oleh", k:"tanda_baca", d:"Tanda titik dua (:) TIDAK dipakai jika perincian tersebut merupakan pelengkap yang mengakhiri pernyataan."},
+{s:["Karena","hujan","deras","maka","kami","pulang."], e:"maka", f:"(dihilangkan)", k:"kalimat_efektif", d:"Pemborosan kata (tidak efektif). Jika sudah ada konjungsi 'karena' di awal anak kalimat, induk kalimat tidak perlu 'maka'."},
+{s:["Banyak","anak-anak","bermain","di","taman."], e:"anak-anak", f:"anak", k:"kalimat_efektif", d:"Kata 'banyak' sudah menunjukkan jamak. Menggunakan kata ulang 'anak-anak' menjadikannya pleonasme (mubazir)."},
+{s:["Ia","ingin","beli","sepatu,","tetapi","uangnya","kurang."], e:"sepatu,", f:"sepatu", k:"tanda_baca", d:"Tanda koma WAJIB diletakkan sebelum konjungsi pertentangan seperti 'tetapi', 'melainkan', 'sedangkan'."}
 ];
 
 // ══════════════════════════════════════════════════════
 // STATE
 // ══════════════════════════════════════════════════════
+let levelMult = 1;
 let gMode='level',gVal='pemula';
 let lives=3,score=0,streak=0,bStreak=0,mult=1,wAns=0,cAns=0;
 let queue=[],cur=null,tInt=null,tVal=100,canAns=true,lastWrong=null;
@@ -689,13 +739,22 @@ function openDaftar(){
 function buildQ(mode,val){
   let pool=[];
   if(mode==='level') pool=[...W[val]];
-  else if(val==='semua') pool=[...W.pemula,...W.menengah,...W.ahli];
-  else pool=[...W.pemula,...W.menengah,...W.ahli].filter(x=>x.k===val);
+  else {
+    // Gabungkan SEMUA array yang ada di dalam W
+    const allW = [...W.pemula, ...W.menengah, ...W.ahli, ...(W.kapital||[]), ...(W.kata_depan||[]), ...(W.tanda_baca||[])];
+    
+    if(val==='semua') pool = allW;
+    else pool = allW.filter(x=>x.k===val);
+  }
   return sh(pool);
 }
 function startGame(mode,val){
-  gMode=mode;gVal=val;lives=3;score=0;streak=0;bStreak=0;mult=1;wAns=0;cAns=0;canAns=true;
-  queue=buildQ(mode,val);updHUD();updDots();go('sPlay');nextWord();
+  gMode=mode; gVal=val; lives=3; score=0; streak=0; bStreak=0; mult=1; wAns=0; cAns=0; canAns=true;
+  
+  // Fitur UTBK: Kategori 'ahli' mempercepat timer 50%
+  levelMult = (mode === 'level' && val === 'ahli') ? 1.5 : 1; 
+  
+  queue=buildQ(mode,val); updHUD(); updDots(); go('sPlay'); nextWord();
 }
 function nextWord(){
   if(!queue.length) queue=buildQ(gMode,gVal);
@@ -707,8 +766,15 @@ function nextWord(){
   startTFlash();
 }
 function startTFlash(){
-  clearInterval(tInt);tVal=100;fillTimer('tFill',tVal);
-  tInt=setInterval(()=>{tVal-=(TICK/TMS)*100;if(tVal<=0){tVal=0;fillTimer('tFill',0);clearInterval(tInt);timeUp();}else fillTimer('tFill',tVal);},TICK);
+  clearInterval(tInt); tVal=100; fillTimer('tFill',tVal);
+  tInt=setInterval(()=>{
+    tVal-=((TICK * levelMult)/TMS)*100; // Logika levelDifficulty diterapkan di sini
+    if(tVal<=0){
+      tVal=0; fillTimer('tFill',0); clearInterval(tInt); timeUp();
+    } else {
+      fillTimer('tFill',tVal);
+    }
+  },TICK);
 }
 function answer(playerBaku){
   if(!canAns)return;canAns=false;clearInterval(tInt);wAns++;
@@ -799,18 +865,25 @@ function renderTapSent(){
   });
 }
 function tapAns2(word,el){
-  if(!tapCan)return;tapCan=false;clearInterval(tapT);tapAns++;
-  const cw=word.replace(/[.,!?。]$/,'');
-  const ok=cw.toLowerCase()===tapCur.e.toLowerCase();
+  if(!tapCan)return; tapCan=false; clearInterval(tapT); tapAns++;
+  
+  // Jika kategori soal adalah tanda_baca, JANGAN hapus karakternya.
+  let cw = word;
+  if (tapCur.k !== 'tanda_baca') {
+    cw = word.replace(/[.,!?。]$/,'');
+  }
+  
+  const ok = cw.toLowerCase() === tapCur.e.toLowerCase();
+  
   if(ok){
-    el.classList.add('t-good');tapS+=15;tapC++;
-    flash('c');floatPts('+15','#22c55e');
+    el.classList.add('t-good'); tapS+=15; tapC++;
+    flash('c'); floatPts('+15','#22c55e');
     document.getElementById('tapFB').innerHTML=`<span style="color:var(--green)">✅ Tepat! "${tapCur.e}" → "${tapCur.f}"</span>`;
     updTapHUD();
     setTimeout(nextTap,1500);
   } else {
-    el.classList.add('t-bad');tapWr++;tapL--;addTapDosa(tapCur);
-    flash('w');updTapHUD();showTapCorr();
+    el.classList.add('t-bad'); tapWr++; tapL--; addTapDosa(tapCur);
+    flash('w'); updTapHUD(); showTapCorr();
   }
 }
 function tapTO(){
@@ -853,7 +926,7 @@ function tapGO(){
   document.getElementById('tgC').textContent=tapC;document.getElementById('tgWr').textContent=tapWr;document.getElementById('tgAc').textContent=acc+'%';
   const hk='sipb_hs2_tap';const prev=parseInt(localStorage.getItem(hk))||0;
   if(tapS>prev)localStorage.setItem(hk,tapS);
-  document.getElementById('tgHS').textContent=Math.max(tapS,prev);
+  document.getElementById('tgBest').textContent=Math.max(tapS,prev);
   const dn=getDN();document.getElementById('tgDN').textContent=dn>0?`📋 ${dn} kata masuk Daftar Dosa`:'';
   go('sTapGO');updCounters();updLandingHS();
 }
@@ -875,14 +948,19 @@ function updLandingHS(){
   const el=document.getElementById('ldHS');if(el)el.textContent=parts.length?'🏅 Rekor: '+parts.join('  ·  '):'';
 }
 function updCatCounts(){
-  const all=[...W.pemula,...W.menengah,...W.ahli];
+  const all=[...W.pemula, ...W.menengah, ...W.ahli, ...(W.kapital||[]), ...(W.kata_depan||[]), ...(W.tanda_baca||[])];
   const cnt=k=>all.filter(x=>x.k===k).length/2;
-  const s=id=>document.getElementById(id);
-  s('cntEj').textContent=`${cnt('ejaan')} pasang`;
-  s('cntSr').textContent=`${cnt('serapan')} pasang`;
-  s('cntAg').textContent=`${cnt('agama')} pasang`;
+  
+  document.getElementById('cntAll').textContent = `${all.length/2} pasang`;
+  const elKp = document.getElementById('cntKp'); if(elKp) elKp.textContent = `${cnt('kapital')} pasang`;
+  const elKd = document.getElementById('cntKd'); if(elKd) elKd.textContent = `${cnt('kata_depan')} pasang`;
+  const elTb = document.getElementById('cntTb'); if(elTb) elTb.textContent = `${cnt('tanda_baca')} pasang`;
+  
+  // Tambahkan 3 baris ini untuk kategori lama
+  const elEj = document.getElementById('cntEj'); if(elEj) elEj.textContent = `${cnt('ejaan')} pasang`;
+  const elSr = document.getElementById('cntSr'); if(elSr) elSr.textContent = `${cnt('serapan')} pasang`;
+  const elAg = document.getElementById('cntAg'); if(elAg) elAg.textContent = `${cnt('agama')} pasang`;
 }
-
 // ══════════════════════════════════════════════════════
 // INIT
 // ══════════════════════════════════════════════════════
